@@ -1,0 +1,6 @@
+# macos temp files
+**/.idea/
+**/.IDEA/
+
+# docker mounted data
+/data/

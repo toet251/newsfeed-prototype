@@ -1,0 +1,28 @@
+# https://vektra.github.io/mockery/latest/configuration/#parameter-descriptions
+
+# target:
+# dir: mock output dir: same as src
+dir: "{{.InterfaceDir}}"
+# filename: mock output file: =xxx_mock.go
+filename: '{{base .InterfaceFile | trim ".go"}}_mock.go'
+# pkgname: mock package name: same as src
+pkgname: "{{.SrcPackageName}}"
+# structname: mock struct name: `MockXXX`
+structname: "Mock{{.InterfaceName}}"
+
+force-file-write: true
+
+packages:
+  ep.k16/newsfeed/internal/service/user_service:
+    interfaces:
+      UserDAI:
+      UserCacheDAI:
+
+  ep.k16/newsfeed/internal/handler/grpc:
+    interfaces:
+      UserService:
+      PostService:
+
+  ep.k16/newsfeed/internal/handler/proto/grpc:
+    interfaces:
+      ServiceClient:
